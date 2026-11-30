@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="register_title">Créer un compte</string>
+    <string name="register_subtitle">Rejoignez Fixi TN en quelques secondes</string>
+    <string name="role_label">Je suis…</string>
+    <string name="role_client_icon">🏠</string>
+    <string name="role_client">Client</string>
+    <string name="role_client_desc">Je cherche un service</string>
+    <string name="role_provider_icon">🔧</string>
+    <string name="role_provider">Prestataire</string>
+    <string name="role_provider_desc">Je propose mes services</string>
+    <string name="hint_fullname">Nom complet</string>
+    <string name="hint_phone">Téléphone</string>
+    <string name="hint_confirm_password">Confirmer le mot de passe</string>
+    <string name="btn_create_account">Créer mon compte</string>
+    <string name="have_account">Déjà un compte ?</string>
+    <string name="login_link">Connexion</string>
+    <string name="error_name">Entrez votre nom complet</string>
+    <string name="error_phone">Numéro invalide (8 chiffres)</string>
+    <string name="error_password_short">Minimum 6 caractères</string>
+    <string name="error_password_match">Les mots de passe ne correspondent pas</string>
+</resources>

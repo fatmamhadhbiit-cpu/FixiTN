@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fixi_white">#FFFFFF</color>
+    <color name="fixi_blue_light">#DCEBF8</color>
+    <color name="fixi_blue_stroke">#BFD7EE</color>
+    <color name="fixi_red">#E4002B</color>
+    <color name="fixi_navy">#14284B</color>
+    <color name="fixi_muted">#5B6B85</color>
+</resources>
