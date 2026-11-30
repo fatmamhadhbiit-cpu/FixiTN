@@ -1,0 +1,18 @@
+﻿# IntelliJ IDEA
+.idea/
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Configuration locale
+.env
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+
+# Fichiers système
+.DS_Store
+Thumbs.db
