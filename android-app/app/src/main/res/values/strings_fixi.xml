@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brand_name">Fixi TN</string>
+    <string name="brand_fixi">Fixi</string>
+    <string name="brand_tn">TN</string>
+    <string name="tag_find">Find.</string>
+    <string name="tag_book">Book.</string>
+    <string name="tag_fix">Fix.</string>
+    <string name="chip_plomberie">🔧 Plomberie</string>
+    <string name="chip_electricite">⚡ Électricité</string>
+    <string name="chip_climatisation">❄️ Climatisation</string>
+    <string name="chip_peinture">🎨 Peinture</string>
+    <string name="welcome_title">Your trusted home services platform</string>
+    <string name="welcome_subtitle">Find qualified professionals for all your home service needs.</string>
+    <string name="btn_connexion">Connexion</string>
+    <string name="btn_inscription">Créer un compte</string>
+    <string name="welcome_trust">✓ Prestataires vérifiés   ✓ Prix transparents   ✓ Avis clients</string>
+    <string name="made_for_tunisia">Made for Tunisia 🇹🇳</string>
+    <string name="login_title">Welcome Back!</string>
+    <string name="login_subtitle">Login to your Fixi TN account</string>
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="no_account">Pas encore de compte ?</string>
+    <string name="error_email">Entrez un email valide</string>
+    <string name="error_password">Entrez votre mot de passe</string>
+    <string name="soon">Bientôt disponible</string>
+    <string name="cd_back">Retour</string>
+</resources>
