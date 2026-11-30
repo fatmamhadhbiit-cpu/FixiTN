@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Bonjour 👋</string>
+    <string name="home_title">Que cherchez-vous ?</string>
+    <string name="search_hint">Rechercher un service…</string>
+    <string name="categories_title">Catégories</string>
+    <string name="category_sub">Voir les prestataires</string>
+    <string name="promo_title">Publiez votre demande</string>
+    <string name="promo_text">Recevez des offres de prestataires vérifiés et choisissez la meilleure.</string>
+    <string name="btn_create_request">Créer une demande</string>
+    <string name="cd_avatar">Profil</string>
+</resources>

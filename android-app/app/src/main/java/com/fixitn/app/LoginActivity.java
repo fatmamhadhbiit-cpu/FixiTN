@@ -66,8 +66,12 @@ public class LoginActivity extends AppCompatActivity {
         }
         if (!valid) return;
 
-        // TODO: appel API PHP (login.php) avec email + password
-        Toast.makeText(this, "OK : " + email, Toast.LENGTH_SHORT).show();
+        // TODO: appel API PHP (login.php) avec email + password,
+        // puis ouvrir l'écran selon le rôle reçu (client / provider).
+        // Pour l'instant : on ouvre directement l'accueil client.
+        Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 
     private void animateIn(View view, long delay) {
