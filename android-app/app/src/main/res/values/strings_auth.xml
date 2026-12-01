@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Veuillez patienter…</string>
+    <string name="account_created">Compte créé. Connectez-vous.</string>
+    <string name="home_greeting_name">Bonjour %1$s 👋</string>
+    <string name="logout_title">Déconnexion</string>
+    <string name="logout_message">Voulez-vous vous déconnecter ?</string>
+    <string name="btn_yes">Oui</string>
+    <string name="btn_cancel">Annuler</string>
+</resources>

@@ -1,10 +1,12 @@
 package com.fixitn.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,12 +14,21 @@ import androidx.core.view.WindowCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class HomeActivity extends AppCompatActivity {
 
     private CategoryAdapter adapter;
+    private SessionManager session;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,11 +38,19 @@ public class HomeActivity extends AppCompatActivity {
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
                 .setAppearanceLightStatusBars(true);
 
+        session = new SessionManager(this);
+
+        TextView tvGreeting = findViewById(R.id.tvGreeting);
+        String name = session.getName().trim();
+        if (!name.isEmpty()) {
+            tvGreeting.setText(getString(R.string.home_greeting_name, name.split(" ")[0]));
+        }
+
         RecyclerView rv = findViewById(R.id.rvCategories);
         rv.setLayoutManager(new GridLayoutManager(this, 2));
         rv.setNestedScrollingEnabled(false);
 
-        adapter = new CategoryAdapter(buildCategories(), category ->
+        adapter = new CategoryAdapter(category ->
                 // TODO: ouvrir la liste des prestataires de cette catégorie
                 Toast.makeText(this, category.getName(), Toast.LENGTH_SHORT).show());
         rv.setAdapter(adapter);
@@ -54,28 +73,66 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.btnCreateRequest).setOnClickListener(v ->
                 Toast.makeText(this, R.string.soon, Toast.LENGTH_SHORT).show());
 
-        // TODO: ouvrir l'écran profil
-        findViewById(R.id.imgAvatar).setOnClickListener(v ->
-                Toast.makeText(this, R.string.soon, Toast.LENGTH_SHORT).show());
+        findViewById(R.id.imgAvatar).setOnClickListener(v -> confirmLogout());
 
         animateIn(findViewById(R.id.headerRow), 0);
         animateIn(findViewById(R.id.searchCard), 150);
         animateIn(findViewById(R.id.rvCategories), 300);
         animateIn(findViewById(R.id.promoBanner), 450);
+
+        loadCategories();
     }
 
-    // Données d'exemple : à remplacer par l'API (categories.php) de Aya
-    private List<Category> buildCategories() {
-        List<Category> list = new ArrayList<>();
-        list.add(new Category(1, "Plomberie", "🔧"));
-        list.add(new Category(2, "Électricité", "⚡"));
-        list.add(new Category(3, "Climatisation", "❄️"));
-        list.add(new Category(4, "Peinture", "🎨"));
-        list.add(new Category(5, "Menuiserie", "🔨"));
-        list.add(new Category(6, "Serrurerie", "🔑"));
-        list.add(new Category(7, "Nettoyage", "🧹"));
-        list.add(new Category(8, "Jardinage", "🌿"));
-        return list;
+    private void confirmLogout() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.logout_title)
+                .setMessage(R.string.logout_message)
+                .setPositiveButton(R.string.btn_yes, (dialog, which) -> {
+                    session.clear();
+                    Intent intent = new Intent(this, MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                })
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show();
+    }
+
+    private void loadCategories() {
+        ApiClient.get("categories/get_categories.php", new ApiClient.Callback() {
+            @Override
+            public void onSuccess(JSONObject json) {
+                if (isFinishing() || isDestroyed()) return;
+                try {
+                    JSONArray array = json.getJSONArray("categories");
+                    List<Category> list = new ArrayList<>();
+                    for (int i = 0; i < array.length(); i++) {
+                        JSONObject o = array.getJSONObject(i);
+                        String catName = o.getString("name");
+                        list.add(new Category(o.getInt("id"), catName, emojiFor(catName)));
+                    }
+                    adapter.setData(list);
+                } catch (JSONException e) {
+                    Toast.makeText(HomeActivity.this, "Format de réponse inattendu", Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+                if (isFinishing() || isDestroyed()) return;
+                Toast.makeText(HomeActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    // Pas d'icône dans la base : on choisit l'emoji d'après le nom
+    private String emojiFor(String name) {
+        String n = Normalizer.normalize(name.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        if (n.contains("plomb")) return "🔧";
+        if (n.contains("electr")) return "⚡";
+        if (n.contains("climat")) return "❄️";
+        if (n.contains("peintur")) return "🎨";
+        return "🛠️";
     }
 
     private void animateIn(View view, long delay) {

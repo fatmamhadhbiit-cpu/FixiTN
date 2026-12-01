@@ -17,6 +17,6 @@
     <string name="login_link">Connexion</string>
     <string name="error_name">Entrez votre nom complet</string>
     <string name="error_phone">Numéro invalide (8 chiffres)</string>
-    <string name="error_password_short">Minimum 6 caractères</string>
+    <string name="error_password_short">Minimum 8 caractères</string>
     <string name="error_password_match">Les mots de passe ne correspondent pas</string>
 </resources>

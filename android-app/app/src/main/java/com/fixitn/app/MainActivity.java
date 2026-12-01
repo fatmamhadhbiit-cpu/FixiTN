@@ -14,6 +14,15 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Déjà connecté : on ouvre l'accueil correspondant au rôle
+        SessionManager session = new SessionManager(this);
+        if (session.isLoggedIn()) {
+            startActivity(new Intent(this, session.homeActivity()));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
 
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())

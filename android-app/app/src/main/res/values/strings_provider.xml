@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="provider_title">Votre espace prestataire</string>
+    <string name="card_requests">Demandes</string>
+    <string name="card_requests_sub">Nouvelles demandes à traiter</string>
+    <string name="card_offers">Mes offres</string>
+    <string name="card_offers_sub">Offres envoyées</string>
+    <string name="card_bookings">Réservations</string>
+    <string name="card_bookings_sub">Vos interventions</string>
+    <string name="card_profile">Mon profil</string>
+    <string name="card_profile_sub">Infos et spécialité</string>
+    <string name="provider_banner_title">Complétez votre profil</string>
+    <string name="provider_banner_text">Un profil complet inspire confiance et vous apporte plus de clients.</string>
+    <string name="btn_complete_profile">Compléter mon profil</string>
+</resources>

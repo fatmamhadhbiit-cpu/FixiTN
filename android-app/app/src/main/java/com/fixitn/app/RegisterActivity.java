@@ -14,9 +14,12 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class RegisterActivity extends AppCompatActivity {
 
-    // Valeurs identiques à la colonne users.role dans MySQL
+    // Valeurs identiques à users.role dans MySQL et à register.php
     private static final String ROLE_CLIENT = "client";
     private static final String ROLE_PROVIDER = "provider";
 
@@ -25,6 +28,7 @@ public class RegisterActivity extends AppCompatActivity {
     private LinearLayout roleClient, roleProvider;
     private TextInputLayout tilName, tilEmail, tilPhone, tilPassword, tilConfirm;
     private TextInputEditText etName, etEmail, etPhone, etPassword, etConfirm;
+    private MaterialButton btnRegister;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,7 +53,7 @@ public class RegisterActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         etConfirm = findViewById(R.id.etConfirm);
 
-        MaterialButton btnRegister = findViewById(R.id.btnRegister);
+        btnRegister = findViewById(R.id.btnRegister);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
@@ -106,7 +110,8 @@ public class RegisterActivity extends AppCompatActivity {
             tilPhone.setError(getString(R.string.error_phone));
             valid = false;
         }
-        if (password.length() < 6) {
+        // register.php exige 8 caractères minimum
+        if (password.length() < 8) {
             tilPassword.setError(getString(R.string.error_password_short));
             valid = false;
         }
@@ -116,10 +121,41 @@ public class RegisterActivity extends AppCompatActivity {
         }
         if (!valid) return;
 
-        // TODO: appel API PHP (register.php) avec :
-        // full_name = name, email = email, phone = phone,
-        // password = password, role = selectedRole
-        Toast.makeText(this, "OK : " + name + " (" + selectedRole + ")", Toast.LENGTH_SHORT).show();
+        JSONObject body = new JSONObject();
+        try {
+            body.put("full_name", name);
+            body.put("email", email);
+            body.put("phone", phone);
+            body.put("password", password);
+            body.put("role", selectedRole);
+        } catch (JSONException e) {
+            return;
+        }
+
+        setLoading(true);
+        ApiClient.postJson("auth/register.php", body, new ApiClient.Callback() {
+            @Override
+            public void onSuccess(JSONObject json) {
+                if (isFinishing() || isDestroyed()) return;
+                Toast.makeText(RegisterActivity.this, R.string.account_created, Toast.LENGTH_LONG).show();
+                Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+                intent.putExtra(LoginActivity.EXTRA_EMAIL, email);
+                startActivity(intent);
+                finish();
+            }
+
+            @Override
+            public void onError(String message) {
+                if (isFinishing() || isDestroyed()) return;
+                setLoading(false);
+                Toast.makeText(RegisterActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void setLoading(boolean loading) {
+        btnRegister.setEnabled(!loading);
+        btnRegister.setText(loading ? R.string.loading : R.string.btn_create_account);
     }
 
     private void animateIn(View view, long delay) {

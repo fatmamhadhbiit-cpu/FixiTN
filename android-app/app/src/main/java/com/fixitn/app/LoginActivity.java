@@ -13,10 +13,16 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class LoginActivity extends AppCompatActivity {
+
+    public static final String EXTRA_EMAIL = "extra_email";
 
     private TextInputLayout tilEmail, tilPassword;
     private TextInputEditText etEmail, etPassword;
+    private MaterialButton btnLogin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,7 +36,10 @@ public class LoginActivity extends AppCompatActivity {
         tilPassword = findViewById(R.id.tilPassword);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
-        MaterialButton btnLogin = findViewById(R.id.btnLogin);
+        btnLogin = findViewById(R.id.btnLogin);
+
+        String prefill = getIntent().getStringExtra(EXTRA_EMAIL);
+        if (prefill != null) etEmail.setText(prefill);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
@@ -66,12 +75,50 @@ public class LoginActivity extends AppCompatActivity {
         }
         if (!valid) return;
 
-        // TODO: appel API PHP (login.php) avec email + password,
-        // puis ouvrir l'écran selon le rôle reçu (client / provider).
-        // Pour l'instant : on ouvre directement l'accueil client.
-        Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
+        JSONObject body = new JSONObject();
+        try {
+            body.put("email", email);
+            body.put("password", password);
+        } catch (JSONException e) {
+            return;
+        }
+
+        setLoading(true);
+        ApiClient.postJson("auth/login.php", body, new ApiClient.Callback() {
+            @Override
+            public void onSuccess(JSONObject json) {
+                if (isFinishing() || isDestroyed()) return;
+                try {
+                    JSONObject user = json.getJSONObject("user");
+                    SessionManager session = new SessionManager(LoginActivity.this);
+                    session.save(
+                            user.getInt("id"),
+                            user.getString("full_name"),
+                            user.getString("email"),
+                            user.getString("role"));
+
+                    // Client -> HomeActivity, Prestataire -> ProviderHomeActivity
+                    Intent intent = new Intent(LoginActivity.this, session.homeActivity());
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                } catch (JSONException e) {
+                    setLoading(false);
+                    Toast.makeText(LoginActivity.this, "Format de réponse inattendu", Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+                if (isFinishing() || isDestroyed()) return;
+                setLoading(false);
+                Toast.makeText(LoginActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void setLoading(boolean loading) {
+        btnLogin.setEnabled(!loading);
+        btnLogin.setText(loading ? R.string.loading : R.string.btn_connexion);
     }
 
     private void animateIn(View view, long delay) {
