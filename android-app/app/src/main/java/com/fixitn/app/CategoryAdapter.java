@@ -19,19 +19,26 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.VH> {
         void onClick(Category category);
     }
 
-    private final List<Category> all;
+    private final List<Category> all = new ArrayList<>();
     private final List<Category> shown = new ArrayList<>();
     private final OnCategoryClick listener;
+    private String currentQuery = "";
 
-    public CategoryAdapter(List<Category> categories, OnCategoryClick listener) {
-        this.all = categories;
-        this.shown.addAll(categories);
+    public CategoryAdapter(OnCategoryClick listener) {
         this.listener = listener;
+    }
+
+    // Remplace les données (venant de l'API) en gardant la recherche en cours
+    public void setData(List<Category> categories) {
+        all.clear();
+        all.addAll(categories);
+        filter(currentQuery);
     }
 
     // Recherche sans tenir compte des accents ni des majuscules
     public void filter(String query) {
-        String q = normalize(query);
+        currentQuery = query == null ? "" : query;
+        String q = normalize(currentQuery);
         shown.clear();
         for (Category c : all) {
             if (normalize(c.getName()).contains(q)) {
