@@ -21,7 +21,14 @@ public class ApiClient {
 
     public interface Callback {
         void onSuccess(JSONObject json);
+
         void onError(String message);
+
+        // Appelé quand le serveur répond avec un code >= 400.
+        // Par défaut, il appelle onError(message).
+        default void onHttpError(int code, String message) {
+            onError(message);
+        }
     }
 
     private static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(3);
@@ -63,7 +70,7 @@ public class ApiClient {
                     deliverError(callback, "Réponse invalide du serveur (code " + code + ")");
                 } else if (code >= 400) {
                     String msg = json.optString("message", json.optString("error", "Erreur serveur (" + code + ")"));
-                    deliverError(callback, msg);
+                    deliverHttpError(callback, code, msg);
                 } else {
                     deliverSuccess(callback, json);
                 }
@@ -105,5 +112,9 @@ public class ApiClient {
 
     private static void deliverError(Callback callback, String message) {
         MAIN.post(() -> callback.onError(message));
+    }
+
+    private static void deliverHttpError(Callback callback, int code, String message) {
+        MAIN.post(() -> callback.onHttpError(code, message));
     }
 }

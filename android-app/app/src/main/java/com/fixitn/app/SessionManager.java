@@ -9,10 +9,13 @@ public class SessionManager {
     public static final String ROLE_PROVIDER = "provider";
 
     private final SharedPreferences prefs;
+    // Indicateurs par utilisateur, conservés même après la déconnexion
+    private final SharedPreferences flags;
 
     public SessionManager(Context context) {
-        prefs = context.getApplicationContext()
-                .getSharedPreferences("fixitn_session", Context.MODE_PRIVATE);
+        Context app = context.getApplicationContext();
+        prefs = app.getSharedPreferences("fixitn_session", Context.MODE_PRIVATE);
+        flags = app.getSharedPreferences("fixitn_flags", Context.MODE_PRIVATE);
     }
 
     public void save(int id, String name, String email, String role) {
@@ -29,7 +32,16 @@ public class SessionManager {
     public String getName() { return prefs.getString("name", ""); }
     public String getRole() { return prefs.getString("role", ""); }
 
-    // L'écran d'accueil dépend du rôle : le prestataire n'a pas le même que le client
+    // Profil prestataire déjà créé ? (en attendant une API get_profile)
+    public boolean isProfileDone() {
+        return flags.getBoolean("profile_done_" + getId(), false);
+    }
+
+    public void setProfileDone(boolean done) {
+        flags.edit().putBoolean("profile_done_" + getId(), done).apply();
+    }
+
+    // Client -> HomeActivity, Prestataire -> ProviderHomeActivity
     public Class<?> homeActivity() {
         return ROLE_PROVIDER.equals(getRole()) ? ProviderHomeActivity.class : HomeActivity.class;
     }
