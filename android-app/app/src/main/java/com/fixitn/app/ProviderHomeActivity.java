@@ -33,8 +33,8 @@ public class ProviderHomeActivity extends AppCompatActivity {
             tvGreeting.setText(getString(R.string.home_greeting_name, name.split(" ")[0]));
         }
 
-        // TODO: écran des demandes disponibles (requests/get_requests.php?provider_id=)
-        findViewById(R.id.cardRequests).setOnClickListener(v -> soon());
+        findViewById(R.id.cardRequests).setOnClickListener(v ->
+                startActivity(new Intent(this, ProviderRequestsActivity.class)));
         // TODO: écran des offres envoyées (offers/get_offers.php)
         findViewById(R.id.cardOffers).setOnClickListener(v -> soon());
         // TODO: écran des réservations (bookings/get_bookings.php)
@@ -53,7 +53,6 @@ public class ProviderHomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Le bandeau disparaît une fois le profil créé
         profileBanner.setVisibility(session.isProfileDone() ? View.GONE : View.VISIBLE);
     }
 

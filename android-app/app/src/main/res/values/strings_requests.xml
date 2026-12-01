@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="requests_title">Demandes</string>
+    <string name="requests_subtitle">Demandes reçues des clients</string>
+    <string name="requests_empty">Aucune demande pour le moment.\nDès qu’un client vous en envoie une, elle apparaîtra ici.</string>
+    <string name="requests_error">Impossible de charger les demandes.</string>
+    <string name="status_pending">Nouvelle</string>
+    <string name="status_offered">Offre envoyée</string>
+    <string name="status_rejected">Refusée</string>
+    <string name="btn_reject">Refuser</string>
+    <string name="btn_make_offer">Faire une offre</string>
+    <string name="reject_title">Refuser la demande</string>
+    <string name="reject_message">Voulez-vous refuser cette demande ? Cette action est définitive.</string>
+    <string name="reject_done">Demande refusée</string>
+    <string name="request_address">📍 %1$s</string>
+</resources>
