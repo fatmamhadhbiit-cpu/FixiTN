@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
@@ -54,8 +55,10 @@ public class ProviderRequestsActivity extends AppCompatActivity {
 
             @Override
             public void onOffer(ProviderRequest request) {
-                // TODO: formulaire d'offre (offers/create_offer.php)
-                Toast.makeText(ProviderRequestsActivity.this, R.string.soon, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(ProviderRequestsActivity.this, CreateOfferActivity.class);
+                intent.putExtra(CreateOfferActivity.EXTRA_REQUEST_ID, request.getRequestId());
+                intent.putExtra(CreateOfferActivity.EXTRA_REQUEST_TITLE, request.getTitle());
+                startActivity(intent);
             }
         });
         rv.setAdapter(adapter);

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Formulaire d'offre (prestataire) -->
+    <string name="offer_title">Faire une offre</string>
+    <string name="offer_subtitle">Proposez votre prix au client</string>
+    <string name="offer_for_request">Demande concernée</string>
+    <string name="hint_price">Votre prix</string>
+    <string name="price_suffix">DT</string>
+    <string name="hint_offer_message">Message au client (optionnel)</string>
+    <string name="btn_send_offer">Envoyer l’offre</string>
+    <string name="error_price">Entrez un prix valide (supérieur à 0)</string>
+    <string name="offer_sent">Offre envoyée ✅</string>
+
+    <!-- Offres reçues (client) -->
+    <string name="card_client_offers">Offres reçues</string>
+    <string name="card_client_offers_sub">Comparez les offres des prestataires</string>
+    <string name="client_offers_title">Offres reçues</string>
+    <string name="client_offers_subtitle">Choisissez la meilleure offre</string>
+    <string name="client_offers_empty">Aucune offre pour le moment.\nLes prestataires vous répondront bientôt.</string>
+    <string name="offers_error">Impossible de charger les offres.</string>
+    <string name="offer_status_pending">En attente</string>
+    <string name="offer_status_accepted">Acceptée</string>
+    <string name="offer_status_rejected">Refusée</string>
+    <string name="offer_from">Prestataire : %1$s</string>
+    <string name="offer_request_label">Demande : %1$s</string>
+    <string name="btn_accept_offer">Accepter cette offre</string>
+    <string name="price_format">%1$s DT</string>
+</resources>
