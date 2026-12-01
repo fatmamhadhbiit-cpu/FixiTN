@@ -74,6 +74,9 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.cardClientOffers).setOnClickListener(v ->
                 startActivity(new Intent(this, ClientOffersActivity.class)));
 
+        findViewById(R.id.cardClientBookings).setOnClickListener(v ->
+                startActivity(new Intent(this, BookingsActivity.class)));
+
         findViewById(R.id.btnCreateRequest).setOnClickListener(v ->
                 startActivity(new Intent(this, CreateRequestActivity.class)));
 
@@ -82,7 +85,7 @@ public class HomeActivity extends AppCompatActivity {
         animateIn(findViewById(R.id.headerRow), 0);
         animateIn(findViewById(R.id.searchCard), 150);
         animateIn(findViewById(R.id.rvCategories), 300);
-        animateIn(findViewById(R.id.cardClientOffers), 400);
+        animateIn(findViewById(R.id.rowClientCards), 400);
         animateIn(findViewById(R.id.promoBanner), 500);
 
         loadCategories();

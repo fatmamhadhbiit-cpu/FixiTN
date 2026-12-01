@@ -35,10 +35,10 @@ public class ProviderHomeActivity extends AppCompatActivity {
 
         findViewById(R.id.cardRequests).setOnClickListener(v ->
                 startActivity(new Intent(this, ProviderRequestsActivity.class)));
-        // TODO: écran des offres envoyées (offers/get_offers.php)
+        // TODO: écran des offres envoyées (nécessite get_provider_offers.php)
         findViewById(R.id.cardOffers).setOnClickListener(v -> soon());
-        // TODO: écran des réservations (bookings/get_bookings.php)
-        findViewById(R.id.cardBookings).setOnClickListener(v -> soon());
+        findViewById(R.id.cardBookings).setOnClickListener(v ->
+                startActivity(new Intent(this, BookingsActivity.class)));
 
         findViewById(R.id.cardProfile).setOnClickListener(v -> openProfile());
         findViewById(R.id.btnCompleteProfile).setOnClickListener(v -> openProfile());
