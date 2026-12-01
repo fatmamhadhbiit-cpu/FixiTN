@@ -50,9 +50,11 @@ public class HomeActivity extends AppCompatActivity {
         rv.setLayoutManager(new GridLayoutManager(this, 2));
         rv.setNestedScrollingEnabled(false);
 
-        adapter = new CategoryAdapter(category ->
-                // TODO: ouvrir la liste des prestataires de cette catégorie
-                Toast.makeText(this, category.getName(), Toast.LENGTH_SHORT).show());
+        adapter = new CategoryAdapter(category -> {
+            Intent intent = new Intent(this, CreateRequestActivity.class);
+            intent.putExtra(CreateRequestActivity.EXTRA_CATEGORY_ID, category.getId());
+            startActivity(intent);
+        });
         rv.setAdapter(adapter);
 
         EditText etSearch = findViewById(R.id.etSearch);
@@ -69,9 +71,8 @@ public class HomeActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) { }
         });
 
-        // TODO: ouvrir l'écran "Créer une demande" (US07)
         findViewById(R.id.btnCreateRequest).setOnClickListener(v ->
-                Toast.makeText(this, R.string.soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, CreateRequestActivity.class)));
 
         findViewById(R.id.imgAvatar).setOnClickListener(v -> confirmLogout());
 

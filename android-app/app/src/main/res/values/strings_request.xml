@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="request_title">Créer une demande</string>
+    <string name="request_subtitle">Décrivez votre besoin</string>
+    <string name="hint_req_title">Titre (ex : Fuite sous l’évier)</string>
+    <string name="hint_req_description">Description du problème</string>
+    <string name="hint_req_address">Adresse d’intervention</string>
+    <string name="providers_title">Choisissez vos prestataires</string>
+    <string name="providers_hint">Sélectionnez un ou plusieurs prestataires qui recevront votre demande.</string>
+    <string name="providers_choose_category">Choisissez d’abord une catégorie.</string>
+    <string name="providers_loading">Chargement des prestataires…</string>
+    <string name="providers_empty">Aucun prestataire disponible pour cette catégorie pour le moment.</string>
+    <string name="providers_error">Impossible de charger les prestataires.</string>
+    <string name="providers_selected">%1$d prestataire(s) sélectionné(s)</string>
+    <string name="provider_years">%1$d an(s)</string>
+    <string name="provider_new">Nouveau</string>
+    <string name="btn_send_request">Envoyer ma demande</string>
+    <string name="error_req_title">Entrez un titre (3 caractères minimum)</string>
+    <string name="error_req_description">Décrivez le problème (10 caractères minimum)</string>
+    <string name="error_req_address">Entrez l’adresse d’intervention</string>
+    <string name="error_req_providers">Choisissez au moins un prestataire</string>
+    <string name="request_sent">Demande envoyée à %1$d prestataire(s) 🎉</string>
+    <string name="request_partial">La demande est créée mais l’envoi aux prestataires a échoué. Appuyez de nouveau sur Envoyer.</string>
+</resources>
