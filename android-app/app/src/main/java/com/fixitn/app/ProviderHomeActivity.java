@@ -1,3 +1,4 @@
+
 package com.fixitn.app;
 
 import android.content.Intent;
@@ -29,17 +30,23 @@ public class ProviderHomeActivity extends AppCompatActivity {
 
         TextView tvGreeting = findViewById(R.id.tvGreeting);
         String name = session.getName().trim();
+
         if (!name.isEmpty()) {
-            tvGreeting.setText(getString(R.string.home_greeting_name, name.split(" ")[0]));
+            tvGreeting.setText(
+                    getString(R.string.home_greeting_name, name.split(" ")[0])
+            );
         }
 
         findViewById(R.id.cardRequests).setOnClickListener(v ->
                 startActivity(new Intent(this, ProviderRequestsActivity.class)));
-        // TODO: écran des offres envoyées (nécessite get_provider_offers.php)
-        findViewById(R.id.cardOffers).setOnClickListener(v -> soon());
-        findViewById(R.id.cardBookings).setOnClickListener(v ->
-                startActivity(new Intent(this, BookingsActivity.class)));
 
+        findViewById(R.id.cardOffers).setOnClickListener(v -> soon());
+
+        // Réservations du prestataire
+        findViewById(R.id.cardBookings).setOnClickListener(v ->
+                startActivity(new Intent(this, ProviderBookingsActivity.class)));
+
+        // Profil du prestataire
         findViewById(R.id.cardProfile).setOnClickListener(v -> openProfile());
         findViewById(R.id.btnCompleteProfile).setOnClickListener(v -> openProfile());
 
@@ -53,13 +60,18 @@ public class ProviderHomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        profileBanner.setVisibility(session.isProfileDone() ? View.GONE : View.VISIBLE);
+        profileBanner.setVisibility(
+                session.isProfileDone() ? View.GONE : View.VISIBLE
+        );
     }
 
     private void openProfile() {
         if (session.isProfileDone()) {
-            // TODO: écran de modification (nécessite get_profile.php / update_profile.php)
-            Toast.makeText(this, R.string.profile_exists_info, Toast.LENGTH_LONG).show();
+            Toast.makeText(
+                    this,
+                    R.string.profile_exists_info,
+                    Toast.LENGTH_LONG
+            ).show();
         } else {
             startActivity(new Intent(this, ProviderProfileActivity.class));
         }
@@ -75,8 +87,12 @@ public class ProviderHomeActivity extends AppCompatActivity {
                 .setMessage(R.string.logout_message)
                 .setPositiveButton(R.string.btn_yes, (dialog, which) -> {
                     session.clear();
+
                     Intent intent = new Intent(this, MainActivity.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    intent.addFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK |
+                                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    );
                     startActivity(intent);
                 })
                 .setNegativeButton(R.string.btn_cancel, null)
@@ -86,7 +102,11 @@ public class ProviderHomeActivity extends AppCompatActivity {
     private void animateIn(View view, long delay) {
         view.setAlpha(0f);
         view.setTranslationY(50f);
-        view.animate().alpha(1f).translationY(0f)
-                .setStartDelay(delay).setDuration(500).start();
+        view.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(delay)
+                .setDuration(500)
+                .start();
     }
 }

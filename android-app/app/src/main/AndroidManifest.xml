@@ -46,6 +46,9 @@
         <activity
             android:name=".ProviderHomeActivity"
             android:exported="false" />
+        <activity
+            android:name=".ProviderBookingsActivity"
+            android:exported="false" />
 
         <activity
             android:name=".HomeActivity"
