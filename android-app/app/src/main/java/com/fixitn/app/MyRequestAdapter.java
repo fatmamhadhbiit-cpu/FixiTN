@@ -67,8 +67,7 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.VH> 
             h.tvAddress.setVisibility(View.GONE);
         } else {
             h.tvAddress.setVisibility(View.VISIBLE);
-            h.tvAddress.setText(ctx.getString(R.string.request_address, r.getAddress()));
-        }
+            h.tvAddress.setText(ctx.getString(R.string.my_request_address, r.getAddress()));        }
 
         h.tvDate.setText(formatDate(r.getCreatedAt()));
 

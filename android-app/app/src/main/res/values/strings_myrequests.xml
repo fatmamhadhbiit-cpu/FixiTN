@@ -11,5 +11,5 @@
     <string name="req_status_completed">Terminée</string>
     <string name="req_status_cancelled">Annulée</string>
     <string name="btn_view_offers">Voir les offres</string>
-    <string name="request_address">Adresse : %1$s</string>
+    <string name="my_request_address">Adresse : %1$s</string>
 </resources>
