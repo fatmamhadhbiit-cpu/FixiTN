@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_my_requests">Mes demandes</string>
+    <string name="card_my_requests_sub">Suivez l’état de vos demandes</string>
+    <string name="my_requests_title">Mes demandes</string>
+    <string name="my_requests_subtitle">Toutes vos demandes de service</string>
+    <string name="my_requests_empty">Vous n’avez pas encore de demande.\nChoisissez une catégorie pour en créer une.</string>
+    <string name="my_requests_error">Impossible de charger vos demandes.</string>
+    <string name="req_status_open">En attente d’offres</string>
+    <string name="req_status_booked">Réservée</string>
+    <string name="req_status_completed">Terminée</string>
+    <string name="req_status_cancelled">Annulée</string>
+    <string name="btn_view_offers">Voir les offres</string>
+    <string name="request_address">Adresse : %1$s</string>
+</resources>
