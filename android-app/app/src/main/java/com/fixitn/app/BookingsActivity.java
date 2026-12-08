@@ -1,17 +1,21 @@
 package com.fixitn.app;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ProgressBar;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -51,11 +55,19 @@ public class BookingsActivity extends AppCompatActivity {
 
         RecyclerView rv = findViewById(R.id.rvBookings);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new BookingAdapter(providerMode, (booking, newStatus) -> {
-            if ("completed".equals(newStatus)) {
-                confirmFinish(booking);
-            } else {
-                changeStatus(booking, newStatus);
+        adapter = new BookingAdapter(providerMode, new BookingAdapter.Listener() {
+            @Override
+            public void onAction(Booking booking, String newStatus) {
+                if ("completed".equals(newStatus)) {
+                    confirmFinish(booking);
+                } else {
+                    changeStatus(booking, newStatus);
+                }
+            }
+
+            @Override
+            public void onReview(Booking booking) {
+                showReviewDialog(booking);
             }
         });
         rv.setAdapter(adapter);
@@ -92,14 +104,21 @@ public class BookingsActivity extends AppCompatActivity {
                     List<Booking> list = new ArrayList<>();
                     for (int i = 0; i < array.length(); i++) {
                         JSONObject o = array.getJSONObject(i);
-                        list.add(new Booking(
+                        Booking b = new Booking(
                                 o.getInt("booking_id"),
                                 str(o, "request_title"),
                                 str(o, providerMode ? "client_name" : "provider_name"),
                                 o.optDouble("price", 0),
                                 str(o, "scheduled_date"),
                                 str(o, "address"),
-                                str(o, "status")));
+                                str(o, "status"));
+
+                        if (!providerMode) {
+                            int rating = o.isNull("my_rating") ? -1 : o.optInt("my_rating", -1);
+                            if (rating < 0) rating = session.getReview(b.getId());
+                            b.setReviewRating(rating);
+                        }
+                        list.add(b);
                     }
                     adapter.setData(list);
                     if (list.isEmpty()) {
@@ -163,7 +182,80 @@ public class BookingsActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) return;
                 adapter.setBusy(id, false);
                 Toast.makeText(BookingsActivity.this, message, Toast.LENGTH_LONG).show();
-                loadBookings();   // le statut a peut-être changé côté serveur
+                loadBookings();
+            }
+        });
+    }
+
+    private void showReviewDialog(Booking booking) {
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_review, null);
+        TextView prompt = view.findViewById(R.id.tvReviewPrompt);
+        RatingBar ratingBar = view.findViewById(R.id.ratingBar);
+        TextInputEditText etComment = view.findViewById(R.id.etReviewComment);
+
+        prompt.setText(getString(R.string.review_prompt, booking.getOtherName()));
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.review_title)
+                .setView(view)
+                .setPositiveButton(R.string.btn_send_review, null)
+                .setNegativeButton(R.string.btn_cancel, null)
+                .create();
+
+        dialog.setOnShowListener(d ->
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                    int stars = Math.round(ratingBar.getRating());
+                    if (stars < 1) {
+                        Toast.makeText(this, R.string.error_rating, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    String comment = etComment.getText() == null ? "" : etComment.getText().toString().trim();
+                    dialog.dismiss();
+                    submitReview(booking, stars, comment);
+                }));
+        dialog.show();
+    }
+
+    private void submitReview(Booking booking, int stars, String comment) {
+        final int id = booking.getId();
+        adapter.setBusy(id, true);
+
+        JSONObject body = new JSONObject();
+        try {
+            body.put("booking_id", id);
+            body.put("client_id", session.getId());
+            body.put("rating", stars);
+            if (!comment.isEmpty()) body.put("comment", comment);
+        } catch (JSONException e) {
+            adapter.setBusy(id, false);
+            return;
+        }
+
+        ApiClient.postJson("reviews/create_review.php", body, new ApiClient.Callback() {
+            @Override
+            public void onSuccess(JSONObject json) {
+                if (isFinishing() || isDestroyed()) return;
+                session.setReview(id, stars);
+                adapter.markReviewed(id, stars);
+                Toast.makeText(BookingsActivity.this, R.string.review_sent, Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onError(String message) {
+                if (isFinishing() || isDestroyed()) return;
+                adapter.setBusy(id, false);
+                Toast.makeText(BookingsActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onHttpError(int code, String message) {
+                if (code == 409 && !isFinishing() && !isDestroyed()) {
+                    session.setReview(id, 0);
+                    adapter.markReviewed(id, 0);
+                    Toast.makeText(BookingsActivity.this, R.string.review_already, Toast.LENGTH_LONG).show();
+                } else {
+                    onError(message);
+                }
             }
         });
     }

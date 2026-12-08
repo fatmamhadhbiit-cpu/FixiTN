@@ -23,6 +23,8 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.VH> {
 
     public interface Listener {
         void onAction(Booking booking, String newStatus);
+
+        void onReview(Booking booking);
     }
 
     private final List<Booking> items = new ArrayList<>();
@@ -61,6 +63,15 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.VH> {
         }
     }
 
+    public void markReviewed(int id, int rating) {
+        busy.remove(id);
+        int pos = indexOf(id);
+        if (pos >= 0) {
+            items.get(pos).setReviewRating(rating);
+            notifyItemChanged(pos);
+        }
+    }
+
     private int indexOf(int id) {
         for (int i = 0; i < items.size(); i++) {
             if (items.get(i).getId() == id) return i;
@@ -95,7 +106,6 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.VH> {
             h.tvAddress.setText(ctx.getString(R.string.request_address, b.getAddress()));
         }
 
-        // Pastille de statut
         String label;
         String bgColor;
         String textColor;
@@ -125,30 +135,49 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.VH> {
                 bgColor = "#F1F5F9";
                 textColor = "#64748B";
         }
+
         h.tvStatus.setText(label);
         h.tvStatus.setTextColor(Color.parseColor(textColor));
-        ((GradientDrawable) h.tvStatus.getBackground().mutate()).setColor(Color.parseColor(bgColor));
+        ((GradientDrawable) h.tvStatus.getBackground().mutate())
+                .setColor(Color.parseColor(bgColor));
 
-        // Seul le prestataire change le statut : confirmed -> in_progress -> completed
-        final String next;
-        int labelRes = 0;
-        if (providerMode && "confirmed".equals(b.getStatus())) {
-            next = "in_progress";
-            labelRes = R.string.btn_start;
-        } else if (providerMode && "in_progress".equals(b.getStatus())) {
-            next = "completed";
-            labelRes = R.string.btn_finish;
-        } else {
-            next = null;
-        }
+        h.btnAction.setVisibility(View.GONE);
+        h.tvReviewed.setVisibility(View.GONE);
+        boolean enabled = !busy.contains(b.getId());
 
-        if (next == null) {
-            h.btnAction.setVisibility(View.GONE);
-        } else {
-            h.btnAction.setVisibility(View.VISIBLE);
-            h.btnAction.setText(labelRes);
-            h.btnAction.setEnabled(!busy.contains(b.getId()));
-            h.btnAction.setOnClickListener(v -> listener.onAction(b, next));
+        if (providerMode) {
+            final String next;
+            int labelRes = 0;
+
+            if ("confirmed".equals(b.getStatus())) {
+                next = "in_progress";
+                labelRes = R.string.btn_start;
+            } else if ("in_progress".equals(b.getStatus())) {
+                next = "completed";
+                labelRes = R.string.btn_finish;
+            } else {
+                next = null;
+            }
+
+            if (next != null) {
+                h.btnAction.setVisibility(View.VISIBLE);
+                h.btnAction.setText(labelRes);
+                h.btnAction.setEnabled(enabled);
+                h.btnAction.setOnClickListener(v -> listener.onAction(b, next));
+            }
+
+        } else if ("completed".equals(b.getStatus())) {
+            if (b.getReviewRating() < 0) {
+                h.btnAction.setVisibility(View.VISIBLE);
+                h.btnAction.setText(R.string.btn_review);
+                h.btnAction.setEnabled(enabled);
+                h.btnAction.setOnClickListener(v -> listener.onReview(b));
+            } else {
+                h.tvReviewed.setVisibility(View.VISIBLE);
+                h.tvReviewed.setText(b.getReviewRating() > 0
+                        ? ctx.getString(R.string.review_done_rating, b.getReviewRating())
+                        : ctx.getString(R.string.review_done));
+            }
         }
     }
 
@@ -157,32 +186,36 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.VH> {
         return items.size();
     }
 
-    // 45.0 -> "45", 45.5 -> "45.50"
     private String formatPrice(double price) {
         if (price == Math.floor(price)) return String.valueOf((long) price);
         return String.format(Locale.US, "%.2f", price);
     }
 
-    // "2026-12-05 09:00:00" -> "05/12/2026 à 09:00"
     private String formatDateTime(String raw) {
         if (raw == null || raw.length() < 16) return raw == null ? "" : raw;
+
         String[] date = raw.substring(0, 10).split("-");
         if (date.length != 3) return raw;
-        return date[2] + "/" + date[1] + "/" + date[0] + " à " + raw.substring(11, 16);
+
+        return date[2] + "/" + date[1] + "/" + date[0]
+                + " à " + raw.substring(11, 16);
     }
 
     static class VH extends RecyclerView.ViewHolder {
-        final TextView tvRequest, tvStatus, tvOther, tvWhen, tvAddress, tvPrice;
+        final TextView tvRequest, tvStatus, tvOther, tvWhen,
+                tvAddress, tvPrice, tvReviewed;
         final MaterialButton btnAction;
 
         VH(@NonNull View itemView) {
             super(itemView);
+
             tvRequest = itemView.findViewById(R.id.tvRequest);
             tvStatus = itemView.findViewById(R.id.tvStatus);
             tvOther = itemView.findViewById(R.id.tvOther);
             tvWhen = itemView.findViewById(R.id.tvWhen);
             tvAddress = itemView.findViewById(R.id.tvAddress);
             tvPrice = itemView.findViewById(R.id.tvPrice);
+            tvReviewed = itemView.findViewById(R.id.tvReviewed);
             btnAction = itemView.findViewById(R.id.btnAction);
         }
     }
