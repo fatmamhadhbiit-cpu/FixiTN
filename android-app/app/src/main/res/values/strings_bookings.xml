@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Acceptation d'une offre -->
+    <string name="pick_date">Date de l’intervention</string>
+    <string name="pick_time">Heure de l’intervention</string>
+    <string name="error_past_time">Choisissez une heure à venir</string>
+    <string name="confirm_booking_title">Confirmer la réservation</string>
+    <string name="confirm_booking_message">%1$s — %2$s DT\nRendez-vous le %3$s</string>
+    <string name="btn_confirm">Confirmer</string>
+    <string name="booking_created">Réservation créée 🎉</string>
+
+    <!-- Écran Réservations -->
+    <string name="bookings_title">Réservations</string>
+    <string name="bookings_subtitle_client">Suivez vos interventions</string>
+    <string name="bookings_subtitle_provider">Gérez vos interventions</string>
+    <string name="bookings_empty_client">Aucune réservation pour le moment.\nAcceptez une offre pour en créer une.</string>
+    <string name="bookings_empty_provider">Aucune réservation pour le moment.\nElles apparaîtront quand un client acceptera votre offre.</string>
+    <string name="bookings_error">Impossible de charger les réservations.</string>
+    <string name="booking_with_provider">Prestataire : %1$s</string>
+    <string name="booking_with_client">Client : %1$s</string>
+    <string name="booking_when">🗓️ %1$s</string>
+    <string name="status_confirmed">Confirmée</string>
+    <string name="status_in_progress">En cours</string>
+    <string name="status_completed">Terminée</string>
+    <string name="status_cancelled">Annulée</string>
+    <string name="btn_start">Démarrer l’intervention</string>
+    <string name="btn_finish">Marquer comme terminée</string>
+    <string name="finish_title">Terminer l’intervention</string>
+    <string name="finish_message">Confirmez-vous que l’intervention est terminée ?</string>
+    <string name="status_updated">Statut mis à jour ✅</string>
+
+    <!-- Accueil client -->
+    <string name="card_client_bookings">Réservations</string>
+    <string name="card_client_bookings_sub">Suivez vos interventions</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title">Mon profil</string>
+    <string name="profile_subtitle">Présentez-vous aux clients</string>
+    <string name="hint_category">Spécialité</string>
+    <string name="hint_description">Présentation de votre activité</string>
+    <string name="hint_experience">Années d’expérience</string>
+    <string name="hint_address">Adresse (optionnel)</string>
+    <string name="hint_city">Ville</string>
+    <string name="btn_save_profile">Enregistrer mon profil</string>
+    <string name="error_category">Choisissez votre spécialité</string>
+    <string name="error_description">Décrivez votre activité (10 caractères minimum)</string>
+    <string name="error_experience">Entrez un nombre d’années (0 à 60)</string>
+    <string name="error_city">Entrez votre ville</string>
+    <string name="profile_saved">Profil enregistré 🎉</string>
+    <string name="profile_already">Votre profil existe déjà</string>
+    <string name="profile_exists_info">Votre profil est déjà créé. La modification sera bientôt disponible.</string>
+</resources>

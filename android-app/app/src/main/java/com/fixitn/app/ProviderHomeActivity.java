@@ -14,6 +14,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 public class ProviderHomeActivity extends AppCompatActivity {
 
     private SessionManager session;
+    private View profileBanner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +25,7 @@ public class ProviderHomeActivity extends AppCompatActivity {
                 .setAppearanceLightStatusBars(true);
 
         session = new SessionManager(this);
+        profileBanner = findViewById(R.id.profileBanner);
 
         TextView tvGreeting = findViewById(R.id.tvGreeting);
         String name = session.getName().trim();
@@ -31,21 +33,36 @@ public class ProviderHomeActivity extends AppCompatActivity {
             tvGreeting.setText(getString(R.string.home_greeting_name, name.split(" ")[0]));
         }
 
-        // TODO: écran des demandes disponibles (US09, requests/get_requests.php)
-        findViewById(R.id.cardRequests).setOnClickListener(v -> soon());
-        // TODO: écran des offres envoyées (US10, offers/create_offer.php)
+        findViewById(R.id.cardRequests).setOnClickListener(v ->
+                startActivity(new Intent(this, ProviderRequestsActivity.class)));
+        // TODO: écran des offres envoyées (nécessite get_provider_offers.php)
         findViewById(R.id.cardOffers).setOnClickListener(v -> soon());
-        // TODO: écran des réservations (bookings/get_bookings.php)
-        findViewById(R.id.cardBookings).setOnClickListener(v -> soon());
-        // TODO: écran profil (US06, provider/create_profile.php)
-        findViewById(R.id.cardProfile).setOnClickListener(v -> soon());
-        findViewById(R.id.btnCompleteProfile).setOnClickListener(v -> soon());
+        findViewById(R.id.cardBookings).setOnClickListener(v ->
+                startActivity(new Intent(this, BookingsActivity.class)));
+
+        findViewById(R.id.cardProfile).setOnClickListener(v -> openProfile());
+        findViewById(R.id.btnCompleteProfile).setOnClickListener(v -> openProfile());
 
         findViewById(R.id.imgAvatar).setOnClickListener(v -> confirmLogout());
 
         animateIn(findViewById(R.id.headerRow), 0);
         animateIn(findViewById(R.id.gridCards), 150);
-        animateIn(findViewById(R.id.profileBanner), 300);
+        animateIn(profileBanner, 300);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        profileBanner.setVisibility(session.isProfileDone() ? View.GONE : View.VISIBLE);
+    }
+
+    private void openProfile() {
+        if (session.isProfileDone()) {
+            // TODO: écran de modification (nécessite get_profile.php / update_profile.php)
+            Toast.makeText(this, R.string.profile_exists_info, Toast.LENGTH_LONG).show();
+        } else {
+            startActivity(new Intent(this, ProviderProfileActivity.class));
+        }
     }
 
     private void soon() {
