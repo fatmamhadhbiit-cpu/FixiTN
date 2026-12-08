@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Évaluation (client) -->
+    <string name="review_title">Évaluer le prestataire</string>
+    <string name="review_prompt">Quelle note donnez-vous à %1$s ?</string>
+    <string name="hint_review_comment">Votre commentaire (optionnel)</string>
+    <string name="btn_review">Évaluer le prestataire</string>
+    <string name="btn_send_review">Envoyer</string>
+    <string name="error_rating">Choisissez une note de 1 à 5 étoiles</string>
+    <string name="review_sent">Merci pour votre avis ⭐</string>
+    <string name="review_already">Cette réservation a déjà été évaluée</string>
+    <string name="review_done">✓ Avis envoyé</string>
+    <string name="review_done_rating">★ %1$d/5 — merci pour votre avis</string>
+
+    <!-- Mes avis (prestataire) -->
+    <string name="card_reviews">Mes avis</string>
+    <string name="card_reviews_sub">Ce que disent vos clients</string>
+    <string name="reviews_title">Mes avis</string>
+    <string name="reviews_subtitle_none">Pas encore d’avis</string>
+    <string name="reviews_summary">%1$s ★ · %2$d avis</string>
+    <string name="reviews_empty">Aucun avis pour le moment.\nLes avis de vos clients apparaîtront ici après vos interventions.</string>
+    <string name="reviews_error">Impossible de charger les avis.</string>
+</resources>
