@@ -39,6 +39,8 @@ public class ProviderHomeActivity extends AppCompatActivity {
         findViewById(R.id.cardOffers).setOnClickListener(v -> soon());
         findViewById(R.id.cardBookings).setOnClickListener(v ->
                 startActivity(new Intent(this, BookingsActivity.class)));
+        findViewById(R.id.cardReviews).setOnClickListener(v ->
+                startActivity(new Intent(this, ProviderReviewsActivity.class)));
 
         findViewById(R.id.cardProfile).setOnClickListener(v -> openProfile());
         findViewById(R.id.btnCompleteProfile).setOnClickListener(v -> openProfile());
@@ -47,7 +49,8 @@ public class ProviderHomeActivity extends AppCompatActivity {
 
         animateIn(findViewById(R.id.headerRow), 0);
         animateIn(findViewById(R.id.gridCards), 150);
-        animateIn(profileBanner, 300);
+        animateIn(findViewById(R.id.cardReviews), 250);
+        animateIn(profileBanner, 350);
     }
 
     @Override

@@ -72,7 +72,7 @@
             </LinearLayout>
         </FrameLayout>
 
-        <!-- GRILLE 2x2 (chevauche le header) -->
+        <!-- GRILLE 2x2 -->
         <LinearLayout
             android:id="@+id/gridCards"
             android:layout_width="match_parent"

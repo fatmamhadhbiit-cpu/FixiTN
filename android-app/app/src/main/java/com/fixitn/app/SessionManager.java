@@ -41,6 +41,16 @@ public class SessionManager {
         flags.edit().putBoolean("profile_done_" + getId(), done).apply();
     }
 
+    // Avis déjà envoyé pour une réservation ? (en attendant my_rating dans get_bookings.php)
+    // -1 = pas d'avis, 0 = avis envoyé (note inconnue), 1..5 = note donnée
+    public int getReview(int bookingId) {
+        return flags.getInt("review_" + getId() + "_" + bookingId, -1);
+    }
+
+    public void setReview(int bookingId, int rating) {
+        flags.edit().putInt("review_" + getId() + "_" + bookingId, rating).apply();
+    }
+
     // Client -> HomeActivity, Prestataire -> ProviderHomeActivity
     public Class<?> homeActivity() {
         return ROLE_PROVIDER.equals(getRole()) ? ProviderHomeActivity.class : HomeActivity.class;

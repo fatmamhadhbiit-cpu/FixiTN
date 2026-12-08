@@ -71,6 +71,9 @@ public class HomeActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) { }
         });
 
+        findViewById(R.id.cardMyRequests).setOnClickListener(v ->
+                startActivity(new Intent(this, MyRequestsActivity.class)));
+
         findViewById(R.id.cardClientOffers).setOnClickListener(v ->
                 startActivity(new Intent(this, ClientOffersActivity.class)));
 
@@ -85,8 +88,9 @@ public class HomeActivity extends AppCompatActivity {
         animateIn(findViewById(R.id.headerRow), 0);
         animateIn(findViewById(R.id.searchCard), 150);
         animateIn(findViewById(R.id.rvCategories), 300);
-        animateIn(findViewById(R.id.rowClientCards), 400);
-        animateIn(findViewById(R.id.promoBanner), 500);
+        animateIn(findViewById(R.id.cardMyRequests), 380);
+        animateIn(findViewById(R.id.rowClientCards), 450);
+        animateIn(findViewById(R.id.promoBanner), 520);
 
         loadCategories();
     }
